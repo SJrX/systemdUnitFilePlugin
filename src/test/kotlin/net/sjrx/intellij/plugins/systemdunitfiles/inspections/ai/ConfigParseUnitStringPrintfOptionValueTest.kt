@@ -6,17 +6,21 @@ import org.junit.Test
 
 class ConfigParseUnitStringPrintfOptionValueTest : AbstractUnitFileTest() {
 
+    // Unit.Description moved to config_parse_unit_description in systemd 658bbb5e3e, so these use
+    // Service.SyslogIdentifier, which is still parsed by config_parse_unit_string_printf.
+
     @Test
     fun testValidValues() {
         // language=unit file (systemd)
         val file = """
-            [Unit]
-            Description=My Web Service
-            Description=Service for %i on %H
-            Description=100%% complete
-            Description=café and 日本
-            Description=Ends with a percent %
-            Description=a %-x
+            [Service]
+            SyslogIdentifier=my-web-service
+            SyslogIdentifier=svc-%i-%H
+            SyslogIdentifier=100%% complete
+            SyslogIdentifier=café and 日本
+            SyslogIdentifier=Ends with a percent %
+            SyslogIdentifier=a %-x
+            SyslogIdentifier=tab\there
         """.trimIndent()
 
         setupFileInEditor("file.service", file)
@@ -32,9 +36,9 @@ class ConfigParseUnitStringPrintfOptionValueTest : AbstractUnitFileTest() {
         // specifier_printf copies a '%' that is not followed by a letter or digit verbatim.
         // language=unit file (systemd)
         val file = """
-            [Unit]
-            Description=Bad %e specifier
-            Description=Bad %1 specifier
+            [Service]
+            SyslogIdentifier=Bad %e specifier
+            SyslogIdentifier=Bad %1 specifier
         """.trimIndent()
 
         setupFileInEditor("file.service", file)
