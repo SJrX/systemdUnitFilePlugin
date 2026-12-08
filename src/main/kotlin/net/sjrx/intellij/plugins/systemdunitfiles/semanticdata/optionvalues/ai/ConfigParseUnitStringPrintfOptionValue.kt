@@ -4,8 +4,8 @@ import net.sjrx.intellij.plugins.systemdunitfiles.semanticdata.optionvalues.Simp
 import net.sjrx.intellij.plugins.systemdunitfiles.semanticdata.optionvalues.grammar.*
 
 /**
- * Validator for the ~35 keys parsed by config_parse_unit_string_printf (Unit.Description,
- * Service.SyslogIdentifier, Service.PAMName, Socket.SmackLabel, Mount.Type, Mount.Options, ...).
+ * Validator for the ~35 keys parsed by config_parse_unit_string_printf (Service.SyslogIdentifier,
+ * Service.PAMName, Socket.SmackLabel, Mount.Type, Mount.Options, ...).
  *
  * C function: config_parse_unit_string_printf in src/core/load-fragment.c. It runs
  * unit_full_printf() (specifier expansion) and then config_parse_string() (store as-is). There is
