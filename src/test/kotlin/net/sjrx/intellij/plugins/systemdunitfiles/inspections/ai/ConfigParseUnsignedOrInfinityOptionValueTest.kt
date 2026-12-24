@@ -4,7 +4,7 @@ import net.sjrx.intellij.plugins.systemdunitfiles.AbstractUnitFileTest
 import net.sjrx.intellij.plugins.systemdunitfiles.inspections.InvalidValueInspection
 import org.junit.Test
 
-class ConfigParseConcurrencyMaxOptionValueTest : AbstractUnitFileTest() {
+class ConfigParseUnsignedOrInfinityOptionValueTest : AbstractUnitFileTest() {
 
   // Every value below was checked with sd-check (systemd 0f0682b773). The 0b/0o forms with a sign or a space after
   // the prefix are accepted because strtoul() starts afresh after mangle_base(); "0b -1" and "0b-1" are out of
@@ -68,5 +68,25 @@ class ConfigParseConcurrencyMaxOptionValueTest : AbstractUnitFileTest() {
     val highlights = myFixture.doHighlighting()
 
     assertSize(13, highlights)
+  }
+
+  @Test
+  fun testRestartMaxConsecutive() {
+    // [Service] RestartMaxConsecutive= (systemd 8dcada60e1) shares config_parse_unsigned_or_infinity
+    // language="unit file (systemd)"
+    val file = """
+      [Service]
+      RestartMaxConsecutive=infinity
+      RestartMaxConsecutive=5
+      RestartMaxConsecutive=
+      RestartMaxConsecutive=-1
+      RestartMaxConsecutive=unlimited
+    """.trimIndent()
+
+    setupFileInEditor("file.service", file)
+    enableInspection(InvalidValueInspection::class.java)
+    val highlights = myFixture.doHighlighting()
+
+    assertSize(2, highlights)
   }
 }

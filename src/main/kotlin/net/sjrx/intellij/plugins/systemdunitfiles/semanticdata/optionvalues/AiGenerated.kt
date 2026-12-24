@@ -482,7 +482,9 @@ fun getAllAIGeneratedValidators(): Map<Validator, OptionValueInformation> {
     Validator("config_parse_exec_input_data", "0") to ConfigParseExecInputDataOptionValue() as OptionValueInformation,
     Validator("config_parse_exec_coredump_filter", "0") to ConfigParseExecCoredumpFilterOptionValue() as OptionValueInformation,
     Validator("config_parse_environ", "0") to ConfigParseEnvironOptionValue() as OptionValueInformation,
-    Validator("config_parse_concurrency_max", "0") to ConfigParseConcurrencyMaxOptionValue() as OptionValueInformation,
+    Validator(ConfigParseUnsignedOrInfinityOptionValue.NEW_VALIDATOR_NAME, "0") to ConfigParseUnsignedOrInfinityOptionValue() as OptionValueInformation,
+    // Pre-8dcada60e1 name of config_parse_unsigned_or_infinity
+    Validator(ConfigParseUnsignedOrInfinityOptionValue.OLD_VALIDATOR_NAME, "0") to ConfigParseUnsignedOrInfinityOptionValue(ConfigParseUnsignedOrInfinityOptionValue.OLD_VALIDATOR_NAME) as OptionValueInformation,
     Validator("config_parse_luo_sessions", "0") to ConfigParseLuoSessionsOptionValue() as OptionValueInformation,
     // Batch 2026-10: seccomp-bpf-cgroup
     Validator("config_parse_syscall_filter", "0") to ConfigParseSyscallFilterOptionValue() as OptionValueInformation,

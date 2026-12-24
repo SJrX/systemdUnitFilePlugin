@@ -19,6 +19,8 @@ class SemanticDataRepositoryTest : AbstractUnitFileTest() {
     val legacyAllowlist = setOf(
       // Renamed to config_parse_unit_cpu_set in systemd; old name kept for older versions
       Validator("config_parse_allowed_cpuset", "0"),
+      // Renamed to config_parse_unsigned_or_infinity in systemd 8dcada60e1; old name kept for older versions
+      Validator("config_parse_concurrency_max", "0"),
       // Deprecated cgroup v1 options removed from gperf but still valid on older systemd
       Validator("config_parse_cpu_shares", "0"),
       Validator("config_parse_blockio_weight", "0"),
